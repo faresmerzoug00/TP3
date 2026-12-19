@@ -111,8 +111,11 @@ function updateCounter() {
   // Nombre de tâches NON terminées :
   const remaining = list.querySelectorAll("li:not(.completed)").length;
 
-  // TODO : écris le texte dans `counter` (textContent).
-  //        Utilise "tâche restante" quand remaining vaut 0 ou 1, "tâches restantes" sinon.
+  if ( remaining <= 1) {
+    counter.textContent = remaining + " tâche restante";
+  } else {
+    counter.textContent = remaining + " tâches restantes";
+  }
 }
 
 
