@@ -38,16 +38,7 @@ function hideError() {
 }
 
 
-// ---------- Étape 3 : Construire une tâche (À MOITIÉ FAIT) ----------
-// createTodoItem retourne un <li> avec cette structure :
-//
-//   <li class="completed">            <- classe seulement si `completed` est vrai
-//     <input type="checkbox" />       <- cochée seulement si `completed` est vrai
-//     <span class="todo-text">texte</span>
-//     <button class="delete-btn" type="button"></button>
-//   </li>
-//
-// N'utilise PAS innerHTML avec le texte de l'utilisateur (voir question bonus 1 dans SUJET.md).
+
 function createTodoItem(text, completed = false) {
   const li = document.createElement("li");
   if (completed) {
@@ -109,10 +100,9 @@ list.addEventListener("change", (event) => {
 });
 
 
-// ---------- Étape 6 : Le compteur (À MOITIÉ FAIT) ----------
-// Doit afficher par exemple "3 tâches restantes", "1 tâche restante", "0 tâche restante".
+
 function updateCounter() {
-  // Nombre de tâches NON terminées :
+  
   const remaining = list.querySelectorAll("li:not(.completed)").length;
 
   if ( remaining <= 1) {
@@ -125,10 +115,14 @@ function updateCounter() {
 
 // ---------- Étape 7 : Supprimer les tâches terminées (structure fournie) ----------
 clearBtn.addEventListener("click", () => {
-  // TODO : sélectionne tous les li.completed (querySelectorAll) et supprime-les un par un
-  //        (forEach + remove())
+  
+  const completedTasks = list.querySelectorAll("li.completed");
+  completedTasks.forEach((task) => {
+    task.remove();
+  });
 
-  // TODO : updateCounter() et saveTodos()
+  updateCounter();
+  savesTodos();
 });
 
 
