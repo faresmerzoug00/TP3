@@ -148,7 +148,7 @@ function saveTodos() {
   list.querySelectorAll("li").forEach((li) => {
     todos.push ({
       text: li.querySelector(".todo-text").textContent,
-      completed: li.classList.contains("Completed"),
+      completed: li.classList.contains("completed"),
     });
   })
   localStorage.setItem(STORAGE_KEY,JSON.stringify(todos));
