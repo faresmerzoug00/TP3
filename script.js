@@ -1,30 +1,16 @@
-// ============================================================
-//  TP DOM – To-Do List
-//  Modifie UNIQUEMENT ce fichier. index.html et style.css sont fournis.
-//  Fais les étapes dans l'ordre et teste dans le navigateur après chacune.
-//  Garde la console (F12) ouverte !
-//
-//  Légende :  FOURNI = donné, lis-le et comprends-le
-//             TODO   = à toi de jouer
-// ============================================================
-
 const STORAGE_KEY = "todos";
 
 
-// ---------- Étape 1 : Sélectionner les éléments (FOURNI – exemple) ----------
-// getElementById retourne l'élément qui a cet id, ou null s'il n'existe pas.
+
 const form = document.getElementById("todo-form");
 const input = document.getElementById("todo-input");
 const errorMessage = document.getElementById("error-message");
 const list = document.getElementById("todo-list");
 const counter = document.getElementById("counter");
 const clearBtn = document.getElementById("clear-completed");
-// Vérification rapide : décommente pour t'assurer qu'aucun n'est null.
-// console.log(form, input, errorMessage, list, counter, clearBtn);
 
 
-// ---------- Étape 2 : Fonctions de validation (FOURNI – exemple) ----------
-// Elles montrent comment modifier un texte, l'attribut `hidden` et une classe CSS.
+
 function showError(message) {
   errorMessage.textContent = message;
   errorMessage.hidden = false;
@@ -135,14 +121,10 @@ clearBtn.addEventListener("click", () => {
 });
 
 
-// ---------- Étape 8 : localStorage (OBLIGATOIRE) ----------
-// localStorage ne stocke que du texte, donc on convertit avec JSON :
-//   JSON.stringify(tableau)  ->  texte      (pour sauvegarder)
-//   JSON.parse(texte)        ->  tableau    (pour charger)
-// Vérifie le résultat dans DevTools > Application > Local Storage.
+
 
 function saveTodos() {
-  // Construis un tableau du type : [{ text: "Acheter du lait", completed: false }, ...]
+ 
   const todos = [];
 
   list.querySelectorAll("li").forEach((li) => {
@@ -170,13 +152,5 @@ function loadTodos() {
   
 }
 
-
-// ---------- Étape 9 (Bonus) ----------
-// a) Double-clic sur le texte d'une tâche pour la modifier (et sauvegarder le changement).
-// b) Boutons de filtre "Toutes / Actives / Terminées".
-// c) Un bouton pour tout cocher / tout décocher.
-
-
-// ---------- Démarrage (FOURNI) ----------
 loadTodos();
 updateCounter();
