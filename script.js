@@ -122,7 +122,7 @@ function updateCounter() {
 }
 
 
-// ---------- Étape 7 : Supprimer les tâches terminées (structure fournie) ----------
+
 clearBtn.addEventListener("click", () => {
   
   const completedTasks = list.querySelectorAll("li.completed");
