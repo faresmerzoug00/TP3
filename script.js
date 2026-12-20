@@ -122,7 +122,7 @@ clearBtn.addEventListener("click", () => {
   });
 
   updateCounter();
-  savesTodos();
+  saveTodos();
 });
 
 
