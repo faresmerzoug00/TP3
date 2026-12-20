@@ -138,7 +138,7 @@ function saveTodos() {
 
 function loadTodos() {
   const raw = localStorage.getItem(STORAGE_KEY);
-  if (raw === null) return; // rien n'a encore été sauvegardé
+  if (raw === null) return; 
 
   try {
     const todos =JSON.parse(raw);
