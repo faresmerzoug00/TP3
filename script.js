@@ -88,21 +88,24 @@ form.addEventListener("submit", (event) => {
 });
 
 
-// ---------- Étape 5 : Terminer / supprimer une tâche (structure fournie) ----------
-// Délégation d'événements : UN SEUL écouteur sur la liste au lieu d'un par <li>.
-// event.target est l'élément sur lequel on a réellement cliqué.
+
 
 list.addEventListener("click", (event) => {
-  // TODO : si event.target a la classe "delete-btn" (classList.contains) :
-  //   1. supprime son <li> parent  ->  event.target.closest("li").remove()
-  //   2. updateCounter() et saveTodos()
+
+  if (event.target.classList.contains("delete-btn")) {
+    event.target.closest("li").remove();
+    updateCounter();
+    saveTodos();
+  }
 });
 
 list.addEventListener("change", (event) => {
-  // TODO : si event.target est une checkbox (event.target.type === "checkbox") :
-  //   1. bascule la classe "completed" sur son <li> :
-  //        event.target.closest("li").classList.toggle("completed", event.target.checked)
-  //   2. updateCounter() et saveTodos()
+  
+  if (event.target.type === "checkbox") {
+    event.target.closest("li").classList.toggle("completed", event.target.checked);
+    updateCounter();
+    saveTodos();
+  }
 });
 
 
